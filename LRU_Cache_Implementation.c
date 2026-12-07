@@ -64,7 +64,7 @@ queue *createNode(int key, const char *data){
 
 //to calcuate hash index
 int hashFunction(int key, int capacity){
-    return key % capacity;
+    return ((key % capacity) + capacity) % capacity;
 }
 
 queue * search(LRUCache *c, int key){
